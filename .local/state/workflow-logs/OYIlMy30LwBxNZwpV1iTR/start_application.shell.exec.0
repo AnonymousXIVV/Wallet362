@@ -1,0 +1,43 @@
+[139] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[140] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[141] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[144] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[142] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[145] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[143] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[146] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[147] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[117] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[148] [Sat Jun 27 10:07:53 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[148] [Sat Jun 27 10:07:54 2026] 127.0.0.1:54236 Accepted
+[148] [Sat Jun 27 10:07:54 2026] 127.0.0.1:54236 Closing
+[117] [Sat Jun 27 10:07:55 2026] 127.0.0.1:54238 Accepted
+[117] [Sat Jun 27 10:07:55 2026] 127.0.0.1:54238 [200]: GET /static/css/main.4895af83.css
+[117] [Sat Jun 27 10:07:55 2026] 127.0.0.1:54238 Closing
+[141] [Sat Jun 27 10:07:55 2026] 127.0.0.1:49352 Accepted
+[141] [Sat Jun 27 10:07:55 2026] 127.0.0.1:49352 [200]: GET /static/js/main.58f96a9b.js
+[141] [Sat Jun 27 10:07:55 2026] 127.0.0.1:49352 Closing
+[145] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49362 Accepted
+[145] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49362 [200]: GET /static/css/188.9327d127.chunk.css
+[145] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49362 Closing
+[141] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49368 Accepted
+[140] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49372 Accepted
+[140] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49372 [200]: GET /static/js/188.f626dc00.chunk.js
+[140] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49372 Closing
+[141] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49368 Closing
+[117] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49376 Accepted
+[144] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49386 Accepted
+[117] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49376 Closing
+[140] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49396 Accepted
+[140] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49396 Closing
+[148] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49406 Accepted
+[148] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49406 Closing
+[142] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49412 Accepted
+[146] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49420 Accepted
+[146] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49420 Closing
+[142] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49412 Closing
+[144] [Sat Jun 27 10:08:01 2026] 127.0.0.1:49386 Closing
+[143] [Sat Jun 27 10:08:31 2026] 127.0.0.1:55642 Accepted
+[143] [Sat Jun 27 10:08:31 2026] 127.0.0.1:55642 Closing
+[143] [Sat Jun 27 10:08:31 2026] 127.0.0.1:55648 Accepted
+[143] [Sat Jun 27 10:08:31 2026] 127.0.0.1:55648 Closing

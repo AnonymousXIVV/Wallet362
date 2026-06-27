@@ -1,0 +1,175 @@
+═══════════════════════════════════════════════════════
+  CHAIN-IQ — HOSTINGER DEPLOYMENT GUIDE
+═══════════════════════════════════════════════════════
+
+TWO TYPES OF DEPLOYMENT
+───────────────────────
+There are two commands for building a deployment package.
+Use the RIGHT one or you will overwrite your live database.
+
+  npm run deploy:fresh    ← FIRST-TIME setup only
+  npm run deploy:update   ← Every subsequent re-deploy
+
+  deploy:fresh   produces  chainiq-hostinger-fresh.zip
+    → Includes the seeded database (100 clients, 30 admins, etc.)
+    → Use ONLY when setting up a brand-new server with no data yet.
+    → DO NOT use this after you have live clients — it will erase them.
+
+  deploy:update  produces  chainiq-hostinger-update.zip
+    → Does NOT include the database.
+    → Safe to upload at any time — your live data is untouched.
+    → Use this for all code updates, bug fixes, and new features.
+
+═══════════════════════════════════════════════════════
+WHAT'S INCLUDED (in both packages)
+═══════════════════════════════════════════════════════
+  index.html + static/   React frontend (user wallet + admin CRM)
+  api/                   PHP backend
+  .htaccess              Apache routing rules (pre-configured)
+
+  Fresh package also includes:
+    api/storage/app.db   Pre-seeded SQLite database:
+      •   3  Offices (London, New York, Singapore)
+      •  30  total admins (3 Super Admins, 3 OMs, 6 TLs, 18 Agents)
+      • 100  client accounts with balances, transactions, cards, KYC
+      • 834  transactions across all clients
+      • 270  KYC documents (~90% approved)
+      •  64  cards issued to KYC-approved clients
+      • 200  crypto deposit addresses (BTC, ETH, USDT)
+      • 396  support messages
+      • 343  notifications
+
+  Update package: api/storage/ folder is empty (skeleton only).
+  The server keeps its existing database — nothing is overwritten.
+
+═══════════════════════════════════════════════════════
+STEP 1 — UPLOAD FILES
+═══════════════════════════════════════════════════════
+Upload ALL contents of this folder to your Hostinger public_html/ folder.
+
+After uploading, public_html/ should look like:
+  public_html/
+    .htaccess        ← MUST be uploaded (enable "show hidden files" in File Manager)
+    index.html
+    static/
+    api/
+    DEPLOYMENT_GUIDE.txt
+
+IMPORTANT: Make sure .htaccess is in public_html/ root, NOT inside api/.
+
+RE-DEPLOYING (update package):
+  You can safely overwrite all files EXCEPT api/storage/app.db.
+  In Hostinger File Manager, simply upload the new zip and extract it.
+  The update package does not contain app.db so it cannot overwrite it.
+
+═══════════════════════════════════════════════════════
+STEP 2 — SET FOLDER PERMISSIONS
+═══════════════════════════════════════════════════════
+In Hostinger File Manager, right-click each folder → Permissions:
+
+  api/storage/              →  755
+  api/storage/cache/        →  755
+  api/storage/uploads/      →  755
+  api/storage/audit_exports →  755
+
+═══════════════════════════════════════════════════════
+STEP 3 — ENABLE PHP EXTENSIONS (if not already on)
+═══════════════════════════════════════════════════════
+In Hostinger hPanel → Hosting → PHP Configuration, ensure these are ON:
+  ✓ pdo
+  ✓ pdo_sqlite
+  ✓ sqlite3
+  ✓ json
+  ✓ mbstring
+  ✓ openssl
+  ✓ curl
+
+PHP version must be 8.1 or higher.
+
+═══════════════════════════════════════════════════════
+STEP 4 — VERIFY IT WORKS
+═══════════════════════════════════════════════════════
+Visit:  https://yourdomain.com/api/health
+
+You should see:  {"status":"ok", ...}
+
+If that works, your API is running. Then visit:
+  https://yourdomain.com/admin  — Admin login page
+  https://yourdomain.com/       — User wallet landing page
+
+═══════════════════════════════════════════════════════
+LOGIN CREDENTIALS
+═══════════════════════════════════════════════════════
+
+ADMIN PANEL  →  https://yourdomain.com/admin
+
+  Super Admin (main):
+    Email:    admin@chain-iq.local
+    Password: Admin123!
+
+  Super Admin (alternate):
+    Email:    sa@chainiq.local
+    Password: ChainIQ!2026
+
+  Super Admin (third):
+    Email:    admin@chain-iq.com
+    Password: Admin123!
+
+  Office Managers (all use password: ChainIQ!2026):
+    james.whitford@chainiq.local
+    sophia.martinez@chainiq.local
+    daniel.chen@chainiq.local
+
+  Team Leaders & Agents: all use password  ChainIQ!2026
+  (Full staff list visible in Admin → Staff panel)
+
+──────────────────────────────────────────────────────
+
+USER APP  →  https://yourdomain.com
+
+  Sample client accounts (100 total, all use password: lead123):
+    sophia.harris@example.com
+    william.owens@example.com
+    isabella.vargas@example.com
+    michael.dixon@example.com
+    alexander.anderson@example.com
+
+  New clients can self-register at the Sign Up page.
+
+═══════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════
+
+Deleted leads / clients came back after re-uploading?
+  → You used the wrong package. Use  npm run deploy:update  (not deploy:fresh).
+  → The update package never includes the database, so live data is safe.
+
+Login returns 500 / "internal error"?
+  → Check api/storage/ has permission 755 and is writable.
+  → Confirm pdo_sqlite extension is enabled in Hostinger PHP settings.
+  → Make sure you uploaded into public_html/ (root), not a subfolder.
+  → Visit /api/health — if it returns JSON, the PHP + DB are working.
+
+Blank page or 404 on /admin or /dashboard?
+  → Make sure .htaccess was uploaded (it's a hidden file — tick "show hidden files").
+  → In Hostinger hPanel ensure mod_rewrite / AllowOverride is enabled.
+
+API calls fail (network errors / CORS)?
+  → Make sure you uploaded into public_html/ root (not a subfolder like public_html/chainiq/).
+  → The .htaccess SetEnv lines inject the JWT secret — Apache must support SetEnv.
+
+"pdo_sqlite missing"?
+  → hPanel → Hosting → PHP Configuration → enable: pdo_sqlite, sqlite3
+
+Market data shows zeroes?
+  → The api/storage/cache/ folder ships with pre-cached market JSON.
+  → Live prices update automatically when the server can reach CryptoCompare.
+  → Ensure curl is enabled and outbound HTTP is allowed on your host.
+
+═══════════════════════════════════════════════════════
+QUICK LINKS (replace yourdomain.com)
+═══════════════════════════════════════════════════════
+  User app:    https://yourdomain.com/
+  Admin panel: https://yourdomain.com/admin
+  API health:  https://yourdomain.com/api/health
+═══════════════════════════════════════════════════════

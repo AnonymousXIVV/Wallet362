@@ -1,0 +1,3 @@
+- [Deposit modal worker starvation](deposit-modal-worker-starvation.md) — 4+ blocking external HTTP routes starve all PHP workers; fix is 10 workers + non-blocking GeoIP in visitor_track.
+- [Lead search pagination bug](lead-search-pagination.md) — fetchAllLeads checks `result.hasMore` (camelCase) but backend sent `has_more` (snake_case); always stopped at page 1 (500 leads). Fix: backend now returns both keys.
+- [Market stale-while-revalidate](market-swr.md) — crypto/tradfi/sparklines now serve stale cache instantly + spawn bg_refresh.php via exec() to refetch; eliminates 18s blocking worst-case entirely.

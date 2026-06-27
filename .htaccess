@@ -1,0 +1,42 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ── API requests ──────────────────────────────────────────────────────────
+  # Route every /api/* call to the single PHP front controller.
+  # The controller lives at public_html/api/public/index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^api(/.*)?$ api/public/index.php [QSA,L]
+
+  # ── React SPA fallback ────────────────────────────────────────────────────
+  # For any path that isn't a real file or directory, serve index.html so
+  # React Router can handle client-side navigation.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# ── Security headers ──────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── PHP settings (shared hosting override) ────────────────────────────────────
+# mod_php syntax
+<IfModule mod_php.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+  php_value output_buffering On
+  php_value post_max_size 12M
+  php_value upload_max_filesize 10M
+</IfModule>
+# mod_php8 syntax (Hostinger PHP 8.x)
+<IfModule mod_php8.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+  php_value output_buffering On
+  php_value post_max_size 12M
+  php_value upload_max_filesize 10M
+</IfModule>
